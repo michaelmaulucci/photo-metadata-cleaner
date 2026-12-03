@@ -2,17 +2,22 @@
 
 **Remove C2PA Content Credentials from your Lightroom exports in one click, and choose exactly which other metadata to keep.**
 
-A free Mac app by **M Media Collective**. No ads, no accounts, no tracking. Everything happens on your Mac.
+A free app for **Mac, Windows and Linux** by **M Media Collective**. No ads, no accounts, no tracking. Everything happens on your own computer.
 
 ![Photo Metadata Cleaner](docs/screenshot.png)
 
 ## ⬇️ Download
 
-**[Download the latest version for Mac](../../releases/latest)**: open the release and click the `.pkg` installer under *Assets*.
+Pick your system. Every version is free and works the same way.
 
-Works on macOS 14 Sonoma or later, on Apple silicon and Intel Macs.
+| System | Download | Requirements |
+|---|---|---|
+| 🍎 **Mac** | [Photo-Metadata-Cleaner-1.2-Installer.pkg](../../releases/latest/download/Photo-Metadata-Cleaner-1.2-Installer.pkg) | macOS 14 Sonoma or later, Apple silicon or Intel |
+| 🪟 **Windows** | [Photo-Metadata-Cleaner-1.2-Windows-Setup.exe](../../releases/latest/download/Photo-Metadata-Cleaner-1.2-Windows-Setup.exe) | Windows 10 or 11, 64-bit |
+| 🐧 **Linux (any distro)** | [Photo-Metadata-Cleaner-1.2-Linux.AppImage](../../releases/latest/download/Photo-Metadata-Cleaner-1.2-Linux.AppImage) | 64-bit, with Perl (installed on almost every distro) |
+| 🐧 **Linux (Ubuntu / Debian)** | [Photo-Metadata-Cleaner-1.2-Linux.deb](../../releases/latest/download/Photo-Metadata-Cleaner-1.2-Linux.deb) | Ubuntu 22.04+, Debian 12+ |
 
-*Windows and Linux versions are on the way.*
+All files are also listed on the [latest release](../../releases/latest) page with their checksums.
 
 ## What it does
 
@@ -28,28 +33,40 @@ Supported formats: JPEG, PNG, TIFF, HEIC, DNG, WebP, AVIF, JPEG XL and other for
 
 ## Installing
 
-1. Download the `.pkg` file from the [latest release](../../releases/latest).
-2. Double-click it and follow the installer. The app goes into your **Applications** folder.
+### Mac
 
-### "Apple could not verify…" message
+1. Download the `.pkg` file and double-click it. The app goes into your **Applications** folder.
+2. **"Apple could not verify…" message?** The app isn't signed with a paid Apple Developer certificate yet, so macOS asks you to confirm it the first time:
+   1. Click **Done** (or **OK**) on the warning.
+   2. Open **System Settings → Privacy & Security**.
+   3. Scroll down to the message about *Photo Metadata Cleaner Installer* and click **Open Anyway**.
+   4. Confirm with your password or Touch ID, then run the installer as normal.
 
-The app isn't signed with a paid Apple Developer certificate yet, so macOS asks you to confirm it the first time:
+### Windows
 
-1. Double-click the installer. When the warning appears, click **Done** (or **OK**).
-2. Open **System Settings → Privacy & Security**.
-3. Scroll down to the message about *Photo Metadata Cleaner Installer* and click **Open Anyway**.
-4. Confirm with your password or Touch ID, then run the installer as normal.
+1. Download the `Setup.exe` file and double-click it.
+2. **"Windows protected your PC" message?** The app isn't code-signed yet, so Microsoft SmartScreen asks you to confirm it: click **More info**, then **Run anyway**.
+3. Follow the installer. No administrator password is needed. The app appears in the Start menu.
 
-You only need to do this once. If you prefer to check the file first, compare its SHA-256 checksum with the one in the release notes:
+### Linux
 
-```bash
-shasum -a 256 ~/Downloads/Photo-Metadata-Cleaner-*.pkg
-```
+- **AppImage:** make it executable, then double-click it, or run:
+  ```bash
+  chmod +x Photo-Metadata-Cleaner-1.2-Linux.AppImage && ./Photo-Metadata-Cleaner-1.2-Linux.AppImage
+  ```
+- **Ubuntu / Debian:** install the `.deb`:
+  ```bash
+  sudo apt install ./Photo-Metadata-Cleaner-1.2-Linux.deb
+  ```
+
+### Checking a download (optional)
+
+Compare the file's SHA-256 checksum with the one in the release notes. On Mac or Linux: `shasum -a 256 <file>`. On Windows (PowerShell): `Get-FileHash <file>`.
 
 ## How to use it
 
 1. Open **Photo Metadata Cleaner**.
-2. Drag your exported photos, or a whole folder, onto the window. You can also click **+**, or right-click photos in Finder and choose **Open With**.
+2. Drag your exported photos, or a whole folder, onto the window. You can also click **Add Photos** (or **+** on Mac), or right-click photos and choose **Open with**.
 3. Click **Remove C2PA from All**. Done.
 
 To remove other metadata, select a photo, tick what you want gone, and click **Remove Selected…**. You'll be asked whether to apply it to that photo only or to every photo in the list.
@@ -60,7 +77,7 @@ Photo Metadata Cleaner is free and will stay free. If it saves you time, you can
 
 **[ko-fi.com/michaelmaulucci](https://ko-fi.com/michaelmaulucci)**
 
-Tips are optional and don't unlock anything. They help pay for updates, Apple signing, and the Windows and Linux versions.
+Tips are optional and don't unlock anything. They help pay for updates and for code-signing on Mac and Windows.
 
 ## Contact
 
@@ -69,6 +86,6 @@ Questions, ideas or bug reports: message **[@michaelmacalusomaulucci](https://ww
 ## Credits and license
 
 - **Photo Metadata Cleaner** © 2026 M Media Collective. Free for personal use. You may share the original, unmodified installer. You may not sell it or distribute modified copies. Provided "as is", without warranty of any kind. Always keep copies of photos you can't replace.
-- **ExifTool** by Phil Harvey ([exiftool.org](https://exiftool.org)) does the metadata reading and removal. It is free software, distributed under the same terms as Perl itself (the Artistic License or the GNU General Public License). It is included unchanged, with its copyright notice and full source code, inside the app (`Contents/Resources/exiftool`). Phil Harvey accepts donations for ExifTool on his website.
+- **ExifTool** by Phil Harvey ([exiftool.org](https://exiftool.org)) does the metadata reading and removal. It is free software, distributed under the same terms as Perl itself (the Artistic License or the GNU General Public License). It is included unchanged, with its copyright notice and full source code, inside each app's `exiftool` folder. Phil Harvey accepts donations for ExifTool on his website.
 
-Photo Metadata Cleaner is an independent app. It is not affiliated with, endorsed by, or sponsored by Adobe, the Coalition for Content Provenance and Authenticity (C2PA), or Phil Harvey. Adobe and Lightroom are trademarks of Adobe Inc. Mac and macOS are trademarks of Apple Inc.
+Photo Metadata Cleaner is an independent app. It is not affiliated with, endorsed by, or sponsored by Adobe, the Coalition for Content Provenance and Authenticity (C2PA), or Phil Harvey. Adobe and Lightroom are trademarks of Adobe Inc. Mac and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Linux is a registered trademark of Linus Torvalds.
