@@ -54,6 +54,7 @@ Supported formats: JPEG, PNG, TIFF, HEIC, DNG, WebP, AVIF, JPEG XL and other for
   ```bash
   chmod +x Photo-Metadata-Cleaner-1.2-Linux.AppImage && ./Photo-Metadata-Cleaner-1.2-Linux.AppImage
   ```
+  If it complains about **FUSE** (common on Ubuntu 22.04 and newer), install it and try again: `sudo apt install libfuse2` (on Ubuntu 24.04 and newer: `sudo apt install libfuse2t64`).
 - **Ubuntu / Debian:** install the `.deb`:
   ```bash
   sudo apt install ./Photo-Metadata-Cleaner-1.2-Linux.deb
